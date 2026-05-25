@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قرآنی عربی سطح کا امتحان</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#c9a84c;--gold-light:#e8c97a;--gold-dark:#8a6f2e;
+  --deep:#0d1b2a;--deep2:#132030;--panel:#162535;--panel2:#1a2d40;
+  --green:#2ecc8a;--red:#e05a5a;--blue:#4a9edd;
+  --text:#f0e6d0;--muted:#a89070;--border:rgba(201,168,76,0.25);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:var(--deep);color:var(--text);
+  font-family:'Noto Nastaliq Urdu',serif;
+  min-height:100vh;direction:rtl;overflow-x:hidden;
+  background-image:
+    radial-gradient(ellipse at 15% 15%,rgba(201,168,76,0.07) 0%,transparent 55%),
+    radial-gradient(ellipse at 85% 85%,rgba(46,204,138,0.05) 0%,transparent 55%);
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    repeating-linear-gradient(45deg,transparent,transparent 50px,rgba(201,168,76,0.025) 50px,rgba(201,168,76,0.025) 51px),
+    repeating-linear-gradient(-45deg,transparent,transparent 50px,rgba(201,168,76,0.025) 50px,rgba(201,168,76,0.025) 51px);
+}
+.wrap{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:20px 14px 80px;}
+
+/* ── HEADER ── */
+.header{text-align:center;padding:28px 0 18px;animation:fadeDown .7s ease both;}
+.bismillah{font-family:'Amiri',serif;font-size:2.5rem;color:var(--gold);letter-spacing:2px;text-shadow:0 0 30px rgba(201,168,76,.45);margin-bottom:8px;}
+.title-main{font-size:1.65rem;color:var(--gold-light);font-weight:700;line-height:1.7;}
+.title-sub{font-size:.95rem;color:var(--muted);line-height:1.9;margin-top:4px;}
+.divider{width:130px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:14px auto;}
+.ornament{color:var(--gold);opacity:.5;font-size:1.1rem;margin:0 6px;}
+
+/* ── CATEGORY BADGE ── */
+.cat-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(74,158,221,.15);border:1px solid rgba(74,158,221,.3);
+  border-radius:20px;padding:4px 14px;font-size:.8rem;color:var(--blue);
+  margin-bottom:10px;
+}
+
+/* ── CARDS ── */
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:16px;padding:28px 24px;margin-bottom:18px;
+  box-shadow:0 8px 32px rgba(0,0,0,.4);animation:fadeUp .45s ease both;
+}
+
+/* ── NAME SCREEN ── */
+#sn .card{text-align:center;}
+.name-icon{font-size:3.2rem;margin-bottom:12px;}
+.name-lbl{font-size:1.1rem;color:var(--muted);margin-bottom:16px;display:block;line-height:2;}
+.name-inp{
+  width:100%;max-width:340px;padding:13px 18px;
+  background:var(--deep2);border:1.5px solid var(--border);
+  border-radius:10px;color:var(--text);
+  font-family:'Noto Nastaliq Urdu',serif;font-size:1.05rem;
+  direction:rtl;text-align:center;outline:none;transition:border-color .3s;
+}
+.name-inp:focus{border-color:var(--gold);}
+.name-inp::placeholder{color:var(--muted);}
+.info-box{
+  background:rgba(201,168,76,.07);border:1px solid var(--border);
+  border-radius:12px;padding:16px 18px;margin:20px 0 24px;
+  font-size:.93rem;color:var(--muted);line-height:2.4;text-align:right;
+}
+.info-box strong{color:var(--gold-light);}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:12px 28px;border:none;border-radius:10px;
+  font-family:'Noto Nastaliq Urdu',serif;font-size:1rem;
+  cursor:pointer;transition:all .2s;font-weight:700;
+}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--deep);box-shadow:0 4px 18px rgba(201,168,76,.35);}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(201,168,76,.5);}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--muted);}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.btn-full{width:100%;justify-content:center;font-size:1.08rem;}
+
+/* ── HUD ── */
+.hud{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.lvl-badge{
+  background:var(--panel2);border:1px solid var(--border);
+  border-radius:30px;padding:6px 16px;font-size:.88rem;color:var(--gold-light);
+  display:flex;align-items:center;gap:6px;
+}
+.lvl-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);}
+.score-info{font-size:.82rem;color:var(--muted);display:flex;gap:12px;}
+.score-info span{display:flex;align-items:center;gap:4px;}
+.dc{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;}
+.dw{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block;}
+
+/* ── PROGRESS ── */
+.prog-wrap{background:rgba(255,255,255,.07);border-radius:20px;height:5px;margin-bottom:16px;overflow:hidden;}
+.prog-bar{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--gold-dark),var(--gold-light));transition:width .5s ease;}
+
+/* ── STREAK ── */
+.streak-wrap{display:flex;gap:5px;justify-content:center;margin-bottom:14px;}
+.sp{
+  width:22px;height:22px;border-radius:50%;
+  border:2px solid var(--border);font-size:.6rem;
+  display:flex;align-items:center;justify-content:center;transition:all .3s;
+}
+.sp.c{border-color:var(--green);background:rgba(46,204,138,.2);color:var(--green);}
+.sp.w{border-color:var(--red);background:rgba(224,90,90,.2);color:var(--red);}
+
+/* ── QUESTION ── */
+.q-meta{font-size:.82rem;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.arabic-big{
+  font-family:'Amiri',serif;font-size:3.4rem;color:var(--gold-light);
+  text-align:center;padding:18px 10px 8px;line-height:1.5;
+  text-shadow:0 0 24px rgba(201,168,76,.2);
+}
+.arabic-ayah{
+  font-family:'Amiri',serif;font-size:1.75rem;color:var(--text);
+  text-align:center;padding:14px 12px;line-height:2.1;
+  border:1px solid var(--border);border-radius:10px;
+  background:rgba(255,255,255,.03);margin-bottom:10px;
+}
+.q-hint{
+  font-size:.82rem;color:var(--blue);background:rgba(74,158,221,.08);
+  border:1px solid rgba(74,158,221,.2);border-radius:8px;
+  padding:6px 12px;margin-bottom:10px;text-align:center;
+}
+.q-text{font-size:1.07rem;color:var(--text);line-height:2;margin:8px 0 20px;text-align:center;}
+
+/* ── OPTIONS ── */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:8px;}
+.opt{
+  background:var(--panel2);border:1.5px solid var(--border);
+  border-radius:12px;padding:13px 11px;color:var(--text);
+  font-family:'Noto Nastaliq Urdu',serif;font-size:.97rem;
+  cursor:pointer;transition:all .2s;text-align:center;
+  line-height:1.8;direction:rtl;
+}
+.opt:hover:not(:disabled){border-color:var(--gold);background:rgba(201,168,76,.1);transform:translateY(-1px);}
+.opt.correct{border-color:var(--green)!important;background:rgba(46,204,138,.15)!important;color:var(--green)!important;}
+.opt.wrong{border-color:var(--red)!important;background:rgba(224,90,90,.15)!important;color:var(--red)!important;}
+.opt:disabled{cursor:default;}
+
+/* ── FEEDBACK ── */
+.feedback{text-align:center;margin-top:14px;font-size:1.07rem;font-weight:700;min-height:32px;line-height:1.9;transition:all .3s;}
+.feedback.c{color:var(--green);}
+.feedback.w{color:var(--red);}
+.next-wrap{text-align:center;margin-top:16px;}
+
+/* ── EXPLANATION BOX ── */
+.explain-box{
+  background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.2);
+  border-radius:10px;padding:12px 16px;margin-top:12px;
+  font-size:.9rem;color:var(--muted);line-height:2.2;text-align:right;
+}
+.explain-box strong{color:var(--gold-light);}
+
+/* ── LEVEL METER ── */
+.lvl-meter{display:flex;justify-content:center;gap:5px;margin:14px 0 8px;flex-wrap:wrap;}
+.lpip{
+  width:30px;height:8px;border-radius:4px;
+  background:rgba(255,255,255,.1);transition:background .4s;
+}
+.lpip.on{background:var(--gold);box-shadow:0 0 8px var(--gold);}
+.lpip.half{background:var(--gold-dark);}
+.lpip-label{
+  display:flex;justify-content:center;gap:5px;flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.lpip-lbl{width:30px;text-align:center;font-size:.6rem;color:var(--muted);}
+
+/* ── RESULT ── */
+#sr{text-align:center;}
+.res-icon{font-size:4.5rem;margin-bottom:8px;animation:pop .6s ease both;}
+.res-name{font-size:1.35rem;color:var(--gold-light);margin-bottom:4px;}
+.res-lvl-title{font-size:1.55rem;font-weight:700;color:var(--gold);margin:12px 0 6px;line-height:1.7;}
+.res-urdu{
+  font-size:1.12rem;color:var(--gold-light);line-height:2.3;
+  background:rgba(201,168,76,.08);border:1px solid var(--border);
+  border-radius:12px;padding:16px 18px;margin:14px 0;
+}
+.res-note{font-size:1rem;color:var(--text);line-height:2;margin-bottom:14px;}
+.stats-row{display:flex;justify-content:center;gap:22px;margin:16px 0;flex-wrap:wrap;}
+.sbox{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:14px 20px;min-width:90px;}
+.snum{font-size:1.8rem;font-weight:700;color:var(--gold);}
+.slbl{font-size:.82rem;color:var(--muted);margin-top:3px;}
+.breakdown-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:10px 0;}
+.bcat{
+  background:var(--panel2);border:1px solid var(--border);
+  border-radius:8px;padding:8px 4px;font-size:.72rem;color:var(--muted);text-align:center;
+}
+.bcat strong{display:block;font-size:1rem;color:var(--gold);}
+.tip-box{
+  background:rgba(46,204,138,.06);border:1px solid rgba(46,204,138,.2);
+  border-radius:10px;padding:14px 16px;
+  font-size:.9rem;color:var(--muted);line-height:2.2;text-align:right;margin-top:10px;
+}
+.tip-box strong{color:var(--green);}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+
+.screen{display:none;}
+.screen.active{display:block;}
+
+@media(max-width:480px){
+  .opts{grid-template-columns:1fr;}
+  .arabic-big{font-size:2.5rem;}
+  .arabic-ayah{font-size:1.3rem;}
+  .bismillah{font-size:1.9rem;}
+  .breakdown-grid{grid-template-columns:repeat(3,1fr);}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ════════ HEADER ════════ -->
+<div class="header">
+  <div class="bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+  <div class="divider"></div>
+  <div class="title-main">قرآنی عربی سطح کا جامع امتحان</div>
+  <div class="title-sub">الفاظ · افعال · قواعد · بلاغت · علومِ قرآن</div>
+</div>
+
+<!-- ════════ SCREEN 1 — NAME ════════ -->
+<div id="sn" class="screen active">
+  <div class="card">
+    <div class="name-icon">📖</div>
+    <span class="name-lbl">
+      السلام علیکم! اس امتحان میں آپ کا خیر مقدم ہے<br>
+      براہ کرم اپنا نام لکھیں تاکہ آپ کا ذاتی نتیجہ تیار ہو سکے
+    </span>
+    <br>
+    <input type="text" id="nameInp" class="name-inp" placeholder="آپ کا نام یہاں لکھیں" maxlength="40">
+    <div class="info-box">
+      <strong>امتحان کیسے کام کرتا ہے؟</strong><br>
+      ✦ <strong>۲۵ سوالات</strong> پوچھے جائیں گے<br>
+      ✦ سوالات <strong>موافق</strong> ہیں — آپ کی سطح کے مطابق بدلتے ہیں<br>
+      ✦ <strong>دو درست جوابات</strong> → سطح بڑھتی ہے<br>
+      ✦ <strong>دو غلط جوابات</strong> → سطح کم ہوتی ہے<br>
+      ✦ ایک درست ایک غلط → سطح برقرار رہتی ہے<br>
+      ✦ سوالات میں: الفاظ، افعال، قواعد، بلاغت، علومِ قرآن شامل ہیں
+    </div>
+    <button class="btn btn-gold btn-full" onclick="startTest()">امتحان شروع کریں ←</button>
+  </div>
+</div>
+
+<!-- ════════ SCREEN 2 — QUIZ ════════ -->
+<div id="sq" class="screen">
+  <div class="hud">
+    <div class="lvl-badge"><div class="lvl-dot"></div><span id="hudLvl">مبتدی</span></div>
+    <div class="score-info">
+      <span><span class="dc"></span><span id="hudC">۰</span> درست</span>
+      <span><span class="dw"></span><span id="hudW">۰</span> غلط</span>
+      <span>سوال <span id="hudQ">۱</span>/۲۵</span>
+    </div>
+  </div>
+  <div class="prog-wrap"><div class="prog-bar" id="progBar" style="width:4%"></div></div>
+  <div class="streak-wrap" id="streakWrap"></div>
+  <div class="card" id="qCard">
+    <div class="q-meta">
+      <span id="qNum">سوال ۱</span>
+      <span class="cat-badge" id="catBadge">📚 الفاظ</span>
+    </div>
+    <div id="arabicDisp"></div>
+    <div id="hintBox" class="q-hint" style="display:none"></div>
+    <div class="q-text" id="qText"></div>
+    <div class="opts" id="optsGrid"></div>
+    <div class="feedback" id="feedback"></div>
+    <div id="explainBox" class="explain-box" style="display:none"></div>
+    <div class="next-wrap" id="nextWrap" style="display:none"></div>
+  </div>
+</div>
+
+<!-- ════════ SCREEN 3 — RESULT ════════ -->
+<div id="sr" class="screen">
+  <div class="card">
+    <div class="res-icon" id="resIcon">🌟</div>
+    <div class="res-name" id="resName"></div>
+    <div class="divider"></div>
+    <div class="res-lvl-title" id="resLvlTitle"></div>
+    <div class="lvl-meter" id="lvlMeter"></div>
+    <div class="lpip-label" id="lvlLabels"></div>
+    <div class="stats-row">
+      <div class="sbox"><div class="snum" id="rsC">۰</div><div class="slbl">درست</div></div>
+      <div class="sbox"><div class="snum" id="rsW">۰</div><div class="slbl">غلط</div></div>
+      <div class="sbox"><div class="snum" id="rsPct">۰٪</div><div class="slbl">درستی</div></div>
+    </div>
+    <div style="margin-bottom:8px;font-size:.9rem;color:var(--muted);">زمرہ وار کارکردگی:</div>
+    <div class="breakdown-grid" id="breakdownGrid"></div>
+    <div class="res-urdu" id="resUrdu"></div>
+    <div class="res-note" id="resNote"></div>
+    <div class="tip-box" id="resTip"></div>
+    <br>
+    <button class="btn btn-gold btn-full" onclick="restartTest()" style="margin-bottom:10px">دوبارہ امتحان دیں ←</button>
+    <button class="btn btn-outline btn-full" onclick="goHome()">ابتداء پر واپس جائیں</button>
+  </div>
+</div>
+
+</div><!-- end wrap -->
+
+<script>
+// ══════════════════════════════════════════════════════════════════════
+// CONSTANTS
+// ══════════════════════════════════════════════════════════════════════
+const TOTAL_Q = 25;
+const MAX_LVL = 5;
+const LVL_NAMES = ['مبتدی','بنیادی','متوسط','جامع','پیشرفتہ','ماہرانہ'];
+const CATS = {
+  vocab:    'الفاظ 📖',
+  verb:     'افعال 🔤',
+  grammar:  'قواعد 📐',
+  sentence: 'جملے 💬',
+  rhetoric: 'بلاغت ✨',
+  uloom:    'علومِ قرآن 🎓',
+};
+
+// ══════════════════════════════════════════════════════════════════════
+// QUESTION POOL — 126 questions across 6 levels × 6 categories
+// ══════════════════════════════════════════════════════════════════════
+const QP = [
+
+// ────────────────────────────────────────────────
+// LEVEL 0 — مبتدی  (Complete Beginner)
+// ────────────────────────────────────────────────
+
+// vocab
+{lv:0,cat:'vocab',ar:'اللَّهُ',        q:'اس لفظ کا مطلب کیا ہے؟',             opts:[{t:'اللہ',c:true},{t:'نبی',c:false},{t:'کتاب',c:false},{t:'آسمان',c:false}]},
+{lv:0,cat:'vocab',ar:'رَبّ',           q:'اس لفظ کا مطلب کیا ہے؟',             opts:[{t:'پروردگار',c:true},{t:'بندہ',c:false},{t:'پانی',c:false},{t:'زمین',c:false}]},
+{lv:0,cat:'vocab',ar:'نُوْر',          q:'اس لفظ کا اردو ترجمہ کیا ہے؟',       opts:[{t:'روشنی',c:true},{t:'اندھیرا',c:false},{t:'آگ',c:false},{t:'ہوا',c:false}]},
+{lv:0,cat:'vocab',ar:'كِتَاب',         q:'اس لفظ کا مطلب بتائیں',              opts:[{t:'کتاب',c:true},{t:'قلم',c:false},{t:'گھر',c:false},{t:'درخت',c:false}]},
+{lv:0,cat:'vocab',ar:'مَاء',           q:'اس عربی لفظ کا مطلب کیا ہے؟',        opts:[{t:'پانی',c:true},{t:'آگ',c:false},{t:'مٹی',c:false},{t:'ہوا',c:false}]},
+{lv:0,cat:'vocab',ar:'يَوْم',          q:'اس لفظ کا ترجمہ کیا ہے؟',            opts:[{t:'دن',c:true},{t:'رات',c:false},{t:'مہینہ',c:false},{t:'سال',c:false}]},
+{lv:0,cat:'vocab',ar:'قَلْب',          q:'اس لفظ کا مطلب کیا ہے؟',             opts:[{t:'دل',c:true},{t:'آنکھ',c:false},{t:'ہاتھ',c:false},{t:'کان',c:false}]},
+{lv:0,cat:'vocab',ar:'سَمَاء',         q:'اس عربی لفظ کا مطلب:',               opts:[{t:'آسمان',c:true},{t:'زمین',c:false},{t:'سمندر',c:false},{t:'پہاڑ',c:false}]},
+{lv:0,cat:'vocab',ar:'أَرْض',          q:'اس لفظ کا ترجمہ کیا ہے؟',            opts:[{t:'زمین',c:true},{t:'آسمان',c:false},{t:'ستارہ',c:false},{t:'چاند',c:false}]},
+{lv:0,cat:'vocab',ar:'نَاس',           q:'اس لفظ کا مطلب ہے:',                 opts:[{t:'لوگ / انسان',c:true},{t:'جانور',c:false},{t:'فرشتے',c:false},{t:'جن',c:false}]},
+
+// verb — Level 0
+{lv:0,cat:'verb',ar:'ذَهَبَ',         q:'یہ فعل ماضی ہے۔ اس کا مطلب ہے:',     opts:[{t:'وہ گیا',c:true},{t:'وہ آیا',c:false},{t:'وہ کھایا',c:false},{t:'وہ بیٹھا',c:false}],
+  hint:'فعل ماضی: کسی کام کا پہلے ہونا',exp:'ذَهَبَ = وہ گیا — یہ فعلِ ماضی واحد مذکر غائب ہے'},
+{lv:0,cat:'verb',ar:'كَتَبَ',         q:'اس فعل کا ترجمہ کیا ہے؟',            opts:[{t:'اس نے لکھا',c:true},{t:'اس نے پڑھا',c:false},{t:'اس نے کھایا',c:false},{t:'اس نے سنا',c:false}],
+  exp:'كَتَبَ = اس نے لکھا — باب فَعَلَ سے واحد مذکر غائب'},
+{lv:0,cat:'verb',ar:'قَرَأَ',         q:'اس فعل کا مطلب کیا ہے؟',             opts:[{t:'اس نے پڑھا',c:true},{t:'اس نے لکھا',c:false},{t:'اس نے دیکھا',c:false},{t:'اس نے سنا',c:false}]},
+
+// grammar — Level 0
+{lv:0,cat:'grammar',ar:'الكِتَابُ',   q:'لفظ "الكِتَابُ" میں "الـ" کا کام ہے:',  opts:[{t:'معرفہ بنانا (the)',c:true},{t:'منفی بنانا',c:false},{t:'سوال بنانا',c:false},{t:'جمع بنانا',c:false}],
+  exp:'"الـ" تعریف کے لیے آتا ہے — یعنی مخصوص کتاب'},
+{lv:0,cat:'grammar',ar:'كِتَابٌ',     q:'آخر میں "ٌ" (تنوین ضمہ) کا مطلب ہے:', opts:[{t:'یہ نکرہ (غیرمعروف) ہے',c:true},{t:'یہ معرفہ ہے',c:false},{t:'یہ جمع ہے',c:false},{t:'یہ فعل ہے',c:false}],
+  exp:'تنوین نکرہ کی علامت ہے — یعنی "کوئی کتاب"'},
+
+// ────────────────────────────────────────────────
+// LEVEL 1 — بنیادی  (Basic)
+// ────────────────────────────────────────────────
+
+// vocab
+{lv:1,cat:'vocab',ar:'رَحْمَة',        q:'اس لفظ کا مطلب کیا ہے؟',             opts:[{t:'رحمت / مہربانی',c:true},{t:'عذاب',c:false},{t:'خوف',c:false},{t:'غصہ',c:false}]},
+{lv:1,cat:'vocab',ar:'صَبْر',          q:'اس لفظ کا مطلب ہے:',                 opts:[{t:'صبر / برداشت',c:true},{t:'شکر',c:false},{t:'خوشی',c:false},{t:'غم',c:false}]},
+{lv:1,cat:'vocab',ar:'جَنَّة',         q:'اس لفظ کا ترجمہ کیا ہے؟',            opts:[{t:'جنت / بہشت',c:true},{t:'جہنم',c:false},{t:'دنیا',c:false},{t:'قبر',c:false}]},
+{lv:1,cat:'vocab',ar:'صِرَاط',         q:'اس لفظ کا مطلب کیا ہے؟',             opts:[{t:'راستہ / راہ',c:true},{t:'منزل',c:false},{t:'رکاوٹ',c:false},{t:'سفر',c:false}]},
+{lv:1,cat:'vocab',ar:'إِيْمَان',        q:'اس لفظ کا مطلب ہے:',                 opts:[{t:'ایمان / یقین',c:true},{t:'کفر',c:false},{t:'شک',c:false},{t:'نفاق',c:false}]},
+
+// verb — Level 1
+{lv:1,cat:'verb',ar:'يَعْلَمُ',        q:'یہ فعل مضارع ہے۔ ترجمہ کریں:',       opts:[{t:'وہ جانتا ہے',c:true},{t:'وہ جانتا تھا',c:false},{t:'جان لو',c:false},{t:'جاننا',c:false}],
+  hint:'فعل مضارع: حال یا مستقبل کا کام',exp:'يَعْلَمُ = وہ جانتا ہے — فعلِ مضارع واحد مذکر غائب'},
+{lv:1,cat:'verb',ar:'نَسْتَعِيْن',      q:'سورۃ الفاتحہ میں یہ لفظ آتا ہے۔ مطلب؟',opts:[{t:'ہم مدد مانگتے ہیں',c:true},{t:'ہم عبادت کرتے ہیں',c:false},{t:'ہم چلتے ہیں',c:false},{t:'ہم مانگتے ہیں',c:false}],
+  exp:'نَسْتَعِيْنُ = ہم مدد مانگتے ہیں — باب استفعال جمع متکلم'},
+{lv:1,cat:'verb',ar:'نَعْبُدُ',         q:'سورۃ الفاتحہ: "إِيَّاكَ نَعْبُدُ" میں نَعْبُدُ کا مطلب؟',opts:[{t:'ہم عبادت کرتے ہیں',c:true},{t:'ہم ڈرتے ہیں',c:false},{t:'ہم مانگتے ہیں',c:false},{t:'ہم چاہتے ہیں',c:false}],
+  exp:'نَعْبُدُ = ہم عبادت کرتے ہیں — جمع متکلم مضارع'},
+
+// grammar — Level 1
+{lv:1,cat:'grammar',ar:'مُسْلِمٌ / مُسْلِمَانِ / مُسْلِمُوْن',q:'یہ کیا دکھا رہے ہیں؟',  opts:[{t:'واحد، تثنیہ، جمع',c:true},{t:'مذکر، مؤنث، غیرعاقل',c:false},{t:'فاعل، مفعول، مضاف',c:false},{t:'ماضی، حال، مستقبل',c:false}],
+  exp:'مُسْلِمٌ (ایک) → مُسْلِمَانِ (دو) → مُسْلِمُوْن (بہت سے)'},
+{lv:1,cat:'grammar',ar:'هُوَ / هِيَ / هُمْ',q:'یہ ضمائر کس کے لیے ہیں؟',         opts:[{t:'واحد مذکر / واحد مؤنث / جمع',c:true},{t:'متکلم / مخاطب / غائب',c:false},{t:'ماضی / حال / مستقبل',c:false},{t:'فاعل / مفعول / مضاف',c:false}],
+  exp:'هُوَ = وہ (مذکر) — هِيَ = وہ (مؤنث) — هُمْ = وہ سب'},
+
+// sentence — Level 1
+{lv:1,cat:'sentence',ar:'اللَّهُ أَكْبَرُ',q:'اس جملے کا ترجمہ کیا ہے؟',         opts:[{t:'اللہ سب سے بڑا ہے',c:true},{t:'اللہ ایک ہے',c:false},{t:'اللہ رحیم ہے',c:false},{t:'اللہ کریم ہے',c:false}]},
+
+// ────────────────────────────────────────────────
+// LEVEL 2 — متوسط  (Intermediate)
+// ────────────────────────────────────────────────
+
+// vocab
+{lv:2,cat:'vocab',ar:'مُتَّقِيْن',      q:'اس لفظ کا مطلب ہے:',                 opts:[{t:'پرہیزگار لوگ',c:true},{t:'کافر لوگ',c:false},{t:'گنہگار لوگ',c:false},{t:'مسافر لوگ',c:false}]},
+{lv:2,cat:'vocab',ar:'فَلَاح',          q:'اس لفظ کا ترجمہ کیا ہے؟',            opts:[{t:'کامیابی / نجات',c:true},{t:'ناکامی',c:false},{t:'آزمائش',c:false},{t:'پریشانی',c:false}]},
+{lv:2,cat:'vocab',ar:'مِيْثَاق',        q:'اس لفظ کا مطلب ہے:',                 opts:[{t:'عہد / معاہدہ',c:true},{t:'عہد توڑنا',c:false},{t:'دشمنی',c:false},{t:'جنگ',c:false}]},
+{lv:2,cat:'vocab',ar:'بُرْهَان',        q:'اس لفظ کا ترجمہ بتائیں',             opts:[{t:'دلیل / ثبوت',c:true},{t:'سوال',c:false},{t:'مثال',c:false},{t:'کہانی',c:false}]},
+
+// verb — Level 2
+{lv:2,cat:'verb',ar:'يَتَفَكَّرُوْن',   q:'اس فعل کا مطلب ہے:',                 opts:[{t:'وہ غور و فکر کرتے ہیں',c:true},{t:'وہ بھول جاتے ہیں',c:false},{t:'وہ سوتے ہیں',c:false},{t:'وہ بولتے ہیں',c:false}],
+  hint:'باب تفعّل — غور کرنا',exp:'يَتَفَكَّرُوْن = وہ تفکر کرتے ہیں — جمع مذکر غائب مضارع'},
+{lv:2,cat:'verb',ar:'يَعْقِلُوْن',      q:'اس فعل کا مطلب ہے:',                 opts:[{t:'وہ عقل استعمال کرتے ہیں',c:true},{t:'وہ دیکھتے ہیں',c:false},{t:'وہ سنتے ہیں',c:false},{t:'وہ بولتے ہیں',c:false}],
+  exp:'يَعْقِلُوْن = وہ سمجھتے/عقل لگاتے ہیں — قرآن میں ۴۹ بار آیا ہے'},
+{lv:2,cat:'verb',ar:'أَمَرَ',           q:'اس فعل کا مطلب کیا ہے؟',             opts:[{t:'اس نے حکم دیا',c:true},{t:'اس نے منع کیا',c:false},{t:'اس نے پوچھا',c:false},{t:'اس نے سنا',c:false}],
+  exp:'أَمَرَ = حکم دیا — اس سے "امر" (حکم) اور "مأمور" (مأمور) بنتے ہیں'},
+{lv:2,cat:'verb',ar:'تَابَ',            q:'اس فعل کا مطلب ہے:',                 opts:[{t:'اس نے توبہ کی / رجوع کیا',c:true},{t:'اس نے لکھا',c:false},{t:'اس نے پڑھا',c:false},{t:'اس نے کہا',c:false}],
+  exp:'تَابَ = توبہ کی — اس سے توبہ، تواب (کثرت سے توبہ قبول کرنے والا) بنتے ہیں'},
+
+// grammar — Level 2
+{lv:2,cat:'grammar',ar:'فَاعِل / مَفْعُوْل',q:'نحو میں فاعل اور مفعول میں فرق؟', opts:[{t:'فاعل کام کرنے والا، مفعول جس پر کام ہو',c:true},{t:'دونوں ایک ہیں',c:false},{t:'فاعل فعل ہے مفعول اسم',c:false},{t:'فاعل مضاف مفعول مضاف الیہ',c:false}],
+  exp:'الطالبُ قرأَ الكتابَ — الطالب فاعل، الكتاب مفعول'},
+{lv:2,cat:'grammar',ar:'مُضَاف / مُضَاف إِلَيْه',q:'اضافی ترکیب میں مضاف الیہ پر کیا آتا ہے؟',opts:[{t:'کسرہ (زیر)',c:true},{t:'ضمہ (پیش)',c:false},{t:'فتحہ (زبر)',c:false},{t:'سکون',c:false}],
+  exp:'جیسے "كِتَابُ اللهِ" — الله پر کسرہ کیونکہ مضاف الیہ ہے'},
+
+// sentence — Level 2
+{lv:2,cat:'sentence',ar:'وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُوْن',q:'اس آیت کا مفہوم کیا ہے؟',opts:[{t:'میں نے جن و انسان کو صرف اپنی عبادت کے لیے بنایا',c:true},{t:'جن و انسان کو آزادی دی گئی',c:false},{t:'جن و انسان ایک جیسے ہیں',c:false},{t:'جن و انسان دونوں مسلمان ہیں',c:false}]},
+
+// ────────────────────────────────────────────────
+// LEVEL 3 — جامع  (Upper-Intermediate)
+// ────────────────────────────────────────────────
+
+// vocab
+{lv:3,cat:'vocab',ar:'خُشُوْع',        q:'قرآنی اصطلاح میں خشوع کا مطلب:',     opts:[{t:'دل کا جھکاؤ / عاجزی',c:true},{t:'تکبر',c:false},{t:'بے پروائی',c:false},{t:'بے صبری',c:false}]},
+{lv:3,cat:'vocab',ar:'أَلْبَاب',        q:'"أُولُو الْأَلْبَاب" کا مطلب:',        opts:[{t:'عقل والے / دانشمند',c:true},{t:'بڑے لوگ',c:false},{t:'بوڑھے',c:false},{t:'بہادر',c:false}],
+  exp:'لُبّ = خالص عقل — اولوالالباب = گہری عقل والے'},
+{lv:3,cat:'vocab',ar:'مُخْلِصِيْن',     q:'اس لفظ کا مطلب ہے:',                 opts:[{t:'اخلاص سے عبادت کرنے والے',c:true},{t:'ریاکار',c:false},{t:'دنیادار',c:false},{t:'غافل',c:false}]},
+
+// verb — Level 3
+{lv:3,cat:'verb',ar:'يَتَدَبَّرُوْن',   q:'اس فعل کا مطلب ہے:',                 opts:[{t:'وہ تدبر / گہری سوچ کرتے ہیں',c:true},{t:'وہ بھاگتے ہیں',c:false},{t:'وہ لڑتے ہیں',c:false},{t:'وہ سوتے ہیں',c:false}],
+  hint:'باب تفعّل — پیچھے جا کر سوچنا',exp:'يَتَدَبَّرُوْن — دُبُر (پشت) سے — یعنی انجام پر نظر کر کے سوچنا'},
+{lv:3,cat:'verb',ar:'اِسْتَغْفَرَ',     q:'اس فعل کا مطلب کیا ہے؟',             opts:[{t:'اس نے بخشش مانگی',c:true},{t:'اس نے حکم دیا',c:false},{t:'اس نے شکر کیا',c:false},{t:'اس نے ذکر کیا',c:false}],
+  hint:'باب استفعال — طلب کرنا',exp:'اِسْتَغْفَرَ = غفران (بخشش) مانگنا — باب استفعال طلب کے لیے'},
+{lv:3,cat:'verb',ar:'تَوَكَّلَ',        q:'اس فعل کا صحیح ترجمہ:',              opts:[{t:'اس نے بھروسہ کیا / توکل کیا',c:true},{t:'اس نے کام کیا',c:false},{t:'اس نے انکار کیا',c:false},{t:'اس نے ترک کیا',c:false}],
+  exp:'تَوَكَّلَ عَلَى اللهِ = اللہ پر بھروسہ کیا — باب تفعّل'},
+{lv:3,cat:'verb',ar:'أَنزَلَ',          q:'"وَأَنزَلْنَا إِلَيْكَ الذِّكْر" میں "أَنزَلَ" کا مطلب:',opts:[{t:'نازل کیا / اتارا',c:true},{t:'لکھا',c:false},{t:'پڑھا',c:false},{t:'بھیجا نہیں',c:false}],
+  exp:'أَنزَلَ = نازل کیا — باب افعال (نَزَلَ کا متعدی)'},
+
+// grammar — Level 3
+{lv:3,cat:'grammar',ar:'فِعْل أَمْر',   q:'"اقْرَأْ" کی نحوی حیثیت کیا ہے؟',    opts:[{t:'فعل امر (حکم)',c:true},{t:'فعل ماضی',c:false},{t:'فعل مضارع',c:false},{t:'اسم',c:false}],
+  exp:'اقْرَأْ = پڑھو — فعلِ امر واحد مذکر مخاطب — سورۃ العلق کا پہلا لفظ'},
+{lv:3,cat:'grammar',ar:'حَال',          q:'نحو میں "حال" کیا ہوتا ہے؟',         opts:[{t:'فاعل/مفعول کی حالت بتانے والا',c:true},{t:'زمانہ بتانے والا',c:false},{t:'جگہ بتانے والا',c:false},{t:'وجہ بتانے والا',c:false}],
+  exp:'جیسے "جَاءَ زَيْدٌ ضَاحِكًا" — ضاحکًا حال ہے (ہنستے ہوئے آیا)'},
+
+// sentence — Level 3
+{lv:3,cat:'sentence',ar:'إِنَّ اللَّهَ مَعَ الصَّابِرِيْن',q:'اس آیت کا مطلب:',   opts:[{t:'بے شک اللہ صبر کرنے والوں کے ساتھ ہے',c:true},{t:'اللہ سب کے ساتھ ہے',c:false},{t:'صبر مشکل کام ہے',c:false},{t:'صابرین کے لیے جنت ہے',c:false}]},
+
+// rhetoric — Level 3
+{lv:3,cat:'rhetoric',ar:'تَشْبِيْه',   q:'بلاغت میں "تشبیہ" سے کیا مراد ہے؟',  opts:[{t:'کسی کو کسی سے مشابہ قرار دینا',c:true},{t:'متضاد الفاظ لانا',c:false},{t:'سوال کرنا',c:false},{t:'مبالغہ کرنا',c:false}],
+  exp:'جیسے "كَأَنَّهُ اللُّؤْلُؤُ الْمَكْنُوْن" — محفوظ موتی کی مانند'},
+
+// ────────────────────────────────────────────────
+// LEVEL 4 — پیشرفتہ  (Advanced)
+// ────────────────────────────────────────────────
+
+// vocab / uloom
+{lv:4,cat:'uloom',ar:'مُتَشَابِهَات',  q:'"آیاتِ متشابہات" سے مراد:',           opts:[{t:'وہ آیات جن کا مطلب پوری طرح واضح نہ ہو',c:true},{t:'واضح آیات',c:false},{t:'منسوخ آیات',c:false},{t:'مکی آیات',c:false}]},
+{lv:4,cat:'uloom',ar:'مُحْكَمَات',     q:'"آیاتِ محکمات" سے مراد:',             opts:[{t:'واضح و پختہ معنی والی آیات',c:true},{t:'مبہم آیات',c:false},{t:'قصص کی آیات',c:false},{t:'منسوخ آیات',c:false}]},
+{lv:4,cat:'uloom',ar:'نَسْخ',          q:'"نسخ" کا قرآنی مفہوم:',               opts:[{t:'ایک حکم کا دوسرے سے بدلنا',c:true},{t:'آیات لکھنا',c:false},{t:'قرآن پڑھنا',c:false},{t:'ترجمہ کرنا',c:false}],
+  exp:'ناسخ = بدلنے والا — منسوخ = جس کا حکم بدلا'},
+{lv:4,cat:'uloom',ar:'أَسْبَاب النُّزُوْل',q:'اس علم کا موضوع ہے:',              opts:[{t:'آیات نازل ہونے کے پس منظر',c:true},{t:'آیات کا عددی حساب',c:false},{t:'آیات کا ترجمہ',c:false},{t:'آیات کی تلاوت',c:false}]},
+
+// verb — Level 4
+{lv:4,cat:'verb',ar:'اِسْتَكْبَرَ',    q:'اس فعل کا مطلب:',                     opts:[{t:'تکبر کیا / بڑا بننے کی کوشش کی',c:true},{t:'عاجزی کی',c:false},{t:'شکر کیا',c:false},{t:'یاد کیا',c:false}],
+  hint:'باب استفعال — بڑا سمجھنا',exp:'اِسْتَكْبَرَ = کبر (بڑائی) طلب کی — باب استفعال'},
+{lv:4,cat:'verb',ar:'يُزَكِّيْهِم',    q:'اس فعل کا مطلب ہے:',                  opts:[{t:'وہ انہیں پاک کرتا ہے',c:true},{t:'وہ انہیں سکھاتا ہے',c:false},{t:'وہ انہیں بلاتا ہے',c:false},{t:'وہ انہیں ڈراتا ہے',c:false}],
+  exp:'يُزَكِّي = تزکیہ کرنا — پاک کرنا — باب تفعیل'},
+{lv:4,cat:'verb',ar:'اِتَّقَى',        q:'اس فعل کا مطلب:',                     opts:[{t:'اس نے تقوٰی اختیار کیا / پرہیز کیا',c:true},{t:'اس نے تلاوت کی',c:false},{t:'اس نے صدقہ دیا',c:false},{t:'اس نے نماز پڑھی',c:false}],
+  exp:'اِتَّقَى — وِقَايَة (بچاؤ) سے — خود کو اللہ کی نافرمانی سے بچانا'},
+
+// grammar — Level 4
+{lv:4,cat:'grammar',ar:'مَصْدَر',      q:'مصدر کیا ہوتا ہے؟',                   opts:[{t:'فعل کا بنیادی / اسمی روپ',c:true},{t:'فعل کا جمع',c:false},{t:'فعل کا منفی',c:false},{t:'فعل کا سوالیہ روپ',c:false}],
+  exp:'كَتَبَ کا مصدر = كِتَابَة — عِلْم، ذِكْر، صَبْر — سب مصادر ہیں'},
+{lv:4,cat:'grammar',ar:'اِسْم الْفَاعِل',q:'اسم الفاعل کیا ہوتا ہے؟',           opts:[{t:'کام کرنے والے کا نام',c:true},{t:'جس پر کام ہو',c:false},{t:'جگہ کا نام',c:false},{t:'آلے کا نام',c:false}],
+  exp:'كَاتِب = لکھنے والا — قَارِئ = پڑھنے والا — مُسْلِم = اسلام لانے والا'},
+{lv:4,cat:'grammar',ar:'اِسْم الْمَفْعُوْل',q:'اسم المفعول کی پہچان کیا ہے؟',   opts:[{t:'جس پر فعل کیا گیا ہو — مَفْعُوْل وزن',c:true},{t:'کام کرنے والا',c:false},{t:'آلہ کا نام',c:false},{t:'جگہ کا نام',c:false}],
+  exp:'مَكْتُوْب = لکھا گیا — مَنْصُوْر = مدد کیا گیا — وزن مَفْعُوْل'},
+
+// rhetoric — Level 4
+{lv:4,cat:'rhetoric',ar:'اسْتِعَارَة',  q:'بلاغت میں استعارہ کیا ہے؟',          opts:[{t:'تشبیہ جہاں مشبہ بہ کا ذکر نہ ہو',c:true},{t:'متضاد الفاظ',c:false},{t:'مکرر الفاظ',c:false},{t:'سوالیہ انداز',c:false}],
+  exp:'جیسے "وَاخْفِضْ لَهُمَا جَنَاحَ الذُّلِّ" — ذلت کا پَر (مجازاً عاجزی)'},
+
+// sentence — Level 4
+{lv:4,cat:'sentence',ar:'أَفَلَا يَتَدَبَّرُوْنَ الْقُرْآن',q:'اس آیت میں اللہ کیا پوچھ رہا ہے؟',opts:[{t:'کیا وہ قرآن میں غور نہیں کرتے؟',c:true},{t:'کیا وہ قرآن نہیں پڑھتے؟',c:false},{t:'کیا وہ قرآن نہیں سنتے؟',c:false},{t:'کیا وہ قرآن نہیں مانتے؟',c:false}],
+  exp:'یہ استفہامِ انکاری ہے — یعنی انہیں غور کرنا چاہیے تھا'},
+
+// ────────────────────────────────────────────────
+// LEVEL 5 — ماہرانہ  (Expert / Scholar)
+// ────────────────────────────────────────────────
+
+// uloom
+{lv:5,cat:'uloom',ar:'دَلَالَة الْإِشَارَة',q:'اس اصطلاح کا مطلب:',             opts:[{t:'لفظ سے جو اشارۃً ثابت ہو',c:true},{t:'لفظ کا واضح معنی',c:false},{t:'مجازی معنی',c:false},{t:'لازمی معنی',c:false}],
+  exp:'جیسے "وَعَلَى الْمَوْلُودِ لَهُ رِزْقُهُنَّ" سے بچے کا باپ کی طرف نسبت کا اشارہ'},
+{lv:5,cat:'uloom',ar:'قِرَاءَاتٌ سَبْع',  q:'"قراءاتِ سبعہ" سے مراد:',           opts:[{t:'قرآن پڑھنے کے سات مستند طریقے',c:true},{t:'سات ترجمے',c:false},{t:'سات سورتیں',c:false},{t:'سات حفاظ',c:false}],
+  exp:'حفص، ورش، قالون وغیرہ — سب صحیح اور متواتر ہیں'},
+{lv:5,cat:'uloom',ar:'مُنَاسَبَة',        q:'علومِ قرآن میں "مناسبت" سے مراد:',   opts:[{t:'آیات و سورتوں کے درمیان باہمی ربط',c:true},{t:'آیات کی تفسیر',c:false},{t:'اسباب نزول',c:false},{t:'ناسخ و منسوخ',c:false}],
+  exp:'امام برہان الدین البقاعی کی "نظم الدرر" اسی پر مشہور ہے'},
+{lv:5,cat:'uloom',ar:'إِعْجَاز الْقُرْآن', q:'"اعجازِ قرآن" سے مراد:',            opts:[{t:'قرآن کا بے مثل / معجزہ ہونا',c:true},{t:'قرآن کی تفسیر',c:false},{t:'قرآن کی ترتیب',c:false},{t:'قرآن کا حفظ',c:false}]},
+
+// verb — Level 5
+{lv:5,cat:'verb',ar:'اِلْتَفَتَ',       q:'بلاغتِ قرآن میں "التفات" کیا ہے؟',   opts:[{t:'ایک ضمیر/اسلوب سے دوسرے کی طرف تبدیلی',c:true},{t:'مکرر الفاظ کا استعمال',c:false},{t:'سوال جواب',c:false},{t:'تشبیہ',c:false}],
+  exp:'جیسے سورہ فاتحہ میں غائب سے مخاطب کی طرف تبدیلی: "اَلْحَمْدُ لِلّٰهِ" → "إِيَّاكَ نَعْبُدُ"'},
+{lv:5,cat:'verb',ar:'مَبْنِيٌّ / مُعْرَب',q:'نحو میں مبنی اور معرب کا فرق:',    opts:[{t:'مبنی کی حرکت بدلتی نہیں، معرب بدلتی ہے',c:true},{t:'مبنی اسم ہے معرب فعل',c:false},{t:'دونوں ایک ہیں',c:false},{t:'مبنی جمع ہے معرب واحد',c:false}],
+  exp:'اَنْتَ، هٰذَا مبنی — زَيْدٌ / زَيْدًا / زَيْدٍ معرب (اعراب بدلتا ہے)'},
+
+// grammar — Level 5
+{lv:5,cat:'grammar',ar:'صِيَغ الْمُبَالَغَة',q:'"صیغہ مبالغہ" کیا ہوتا ہے؟',   opts:[{t:'کثرت دکھانے کا وزن — جیسے فَعَّال، فَعُوْل',c:true},{t:'جمع کا وزن',c:false},{t:'امر کا وزن',c:false},{t:'نفی کا وزن',c:false}],
+  exp:'غَفَّار (بہت معاف کرنے والا) — تَوَّاب (بہت توبہ قبول کرنے والا) — رَحِيْم'},
+{lv:5,cat:'grammar',ar:'تَضْمِيْن',      q:'علمِ نحو میں "تضمین" کیا ہے؟',       opts:[{t:'ایک فعل دوسرے کا معنی لے لے',c:true},{t:'دو جملے جوڑنا',c:false},{t:'متضاد الفاظ لانا',c:false},{t:'حذف کرنا',c:false}],
+  exp:'"آمَنَ بِهِ" میں آمَنَ نے صَدَّقَ کا معنی لیا — باء اسی وجہ سے آئی'},
+
+// rhetoric — Level 5
+{lv:5,cat:'rhetoric',ar:'طِبَاق',       q:'"طباق" کیا ہے؟',                     opts:[{t:'دو متضاد الفاظ کا ایک ساتھ آنا',c:true},{t:'ہم معنی الفاظ',c:false},{t:'مکرر الفاظ',c:false},{t:'قافیہ بندی',c:false}],
+  exp:'جیسے "وَأَنَّهُ هُوَ أَضْحَكَ وَأَبْكَى" — ہنسانا اور رلانا'},
+{lv:5,cat:'rhetoric',ar:'اِلْتِفَات',   q:'سورۃ الفاتحہ میں التفات کی مثال:',   opts:[{t:'"الْحَمْدُ لِلّٰهِ" (غائب) سے "إِيَّاكَ" (مخاطب) کی طرف تبدیلی',c:true},{t:'اللہ سے سوال',c:false},{t:'ضمیر کا حذف',c:false},{t:'جمع واحد کی تبدیلی',c:false}],
+  exp:'یہ التفات فاتحہ کی بلاغت کا شاہکار ہے — قرب بڑھانے کے لیے'},
+
+// sentence — Level 5
+{lv:5,cat:'sentence',ar:'لَوْ أَنزَلْنَا هَٰذَا الْقُرْآنَ عَلَىٰ جَبَل',q:'اس آیت سے کیا مراد ہے؟',opts:[{t:'اگر قرآن پہاڑ پر نازل ہوتا تو وہ ٹوٹ جاتا — قرآن کی عظمت',c:true},{t:'پہاڑ قرآن پڑھتے ہیں',c:false},{t:'قرآن نازل نہیں ہوا',c:false},{t:'پہاڑ سے ڈرنا چاہیے',c:false}],
+  exp:'سورۃ الحشر: قرآن کی بلاغت اور عظمت کا بیان — پہاڑ بھی دب جاتا'},
+];
+
+// ══════════════════════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════════════════════
+let S = {
+  name:'', lv:0, qN:0, correct:0, wrong:0,
+  streak:[], consC:0, consW:0,
+  usedIdx:new Set(), history:[],
+  catStats:{vocab:{c:0,t:0},verb:{c:0,t:0},grammar:{c:0,t:0},sentence:{c:0,t:0},rhetoric:{c:0,t:0},uloom:{c:0,t:0}},
+  curQ:null, answered:false,
+};
+
+function u2(n){ return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]); }
+function shuf(a){ const b=[...a]; for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];} return b; }
+
+function pickQ(){
+  let pool = QP.filter((q,i)=> q.lv===S.lv && !S.usedIdx.has(i));
+  if(!pool.length){
+    const adj=[S.lv-1,S.lv+1,S.lv-2,S.lv+2,0,1,2,3,4,5];
+    for(const l of adj){if(l>=0&&l<=5){pool=QP.filter((q,i)=>q.lv===l&&!S.usedIdx.has(i));if(pool.length)break;}}
+  }
+  if(!pool.length){ S.usedIdx.clear(); pool=QP.filter((q,i)=>q.lv===S.lv); }
+  const q=pool[Math.floor(Math.random()*pool.length)];
+  S.usedIdx.add(QP.indexOf(q));
+  return q;
+}
+
+function startTest(){
+  const v=document.getElementById('nameInp').value.trim();
+  S.name=v||'عزیز شریک امتحان';
+  resetS();
+  show('sq');
+  renderQ();
+}
+
+function resetS(){
+  S.lv=0;S.qN=0;S.correct=0;S.wrong=0;S.streak=[];
+  S.consC=0;S.consW=0;S.usedIdx=new Set();S.history=[];
+  S.catStats={vocab:{c:0,t:0},verb:{c:0,t:0},grammar:{c:0,t:0},sentence:{c:0,t:0},rhetoric:{c:0,t:0},uloom:{c:0,t:0}};
+  S.curQ=null;S.answered=false;
+}
+
+function renderQ(){
+  S.answered=false;
+  S.curQ=pickQ();
+  const q=S.curQ;
+  S.qN++;
+
+  // HUD
+  document.getElementById('hudLvl').textContent=LVL_NAMES[S.lv];
+  document.getElementById('hudC').textContent=u2(S.correct);
+  document.getElementById('hudW').textContent=u2(S.wrong);
+  document.getElementById('hudQ').textContent=u2(S.qN);
+  document.getElementById('progBar').style.width=(S.qN/TOTAL_Q*100)+'%';
+  document.getElementById('qNum').textContent='سوال '+u2(S.qN);
+  document.getElementById('catBadge').textContent=CATS[q.cat]||q.cat;
+
+  // Arabic
+  const disp=document.getElementById('arabicDisp');
+  if(q.ar.length>40){
+    disp.innerHTML=`<div class="arabic-ayah">${q.ar}</div>`;
+  } else {
+    disp.innerHTML=`<div class="arabic-big">${q.ar}</div>`;
+  }
+
+  // Hint
+  const hb=document.getElementById('hintBox');
+  if(q.hint){hb.textContent='💡 '+q.hint;hb.style.display='block';}
+  else hb.style.display='none';
+
+  document.getElementById('qText').textContent=q.q;
+
+  // Options
+  const grid=document.getElementById('optsGrid');
+  grid.innerHTML='';
+  shuf(q.opts).forEach(opt=>{
+    const b=document.createElement('button');
+    b.className='opt';b.textContent=opt.t;b.dataset.c=opt.c;
+    b.onclick=()=>handleAns(b,opt.c,q);
+    grid.appendChild(b);
+  });
+
+  document.getElementById('feedback').textContent='';
+  document.getElementById('feedback').className='feedback';
+  document.getElementById('explainBox').style.display='none';
+  document.getElementById('nextWrap').style.display='none';
+  renderStreak();
+}
+
+function renderStreak(){
+  const w=document.getElementById('streakWrap');
+  w.innerHTML='';
+  const s=S.streak.slice(-12);
+  for(let i=0;i<12;i++){
+    const p=document.createElement('div');
+    p.className='sp';
+    const idx=i-(12-s.length);
+    if(idx>=0&&idx<s.length){p.classList.add(s[idx]);p.textContent=s[idx]==='c'?'✓':'✗';}
+    w.appendChild(p);
+  }
+}
+
+function handleAns(btn,isC,q){
+  if(S.answered)return;
+  S.answered=true;
+
+  document.querySelectorAll('.opt').forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.c==='true')b.classList.add('correct');
+  });
+
+  const fb=document.getElementById('feedback');
+  const cat=q.cat;
+  S.catStats[cat].t++;
+
+  if(isC){
+    btn.classList.add('correct');
+    S.correct++;S.consC++;S.consW=0;S.streak.push('c');
+    S.catStats[cat].c++;
+    fb.textContent='✅ شاباش! بالکل درست جواب';fb.className='feedback c';
+    if(S.consC>=2&&S.lv<MAX_LVL){S.lv++;S.consC=0;}
+  } else {
+    btn.classList.add('wrong');
+    S.wrong++;S.consW++;S.consC=0;S.streak.push('w');
+    fb.textContent='❌ غلط — درست جواب دیکھیں';fb.className='feedback w';
+    if(S.consW>=2&&S.lv>0){S.lv--;S.consW=0;}
+  }
+
+  S.history.push({c:isC,lv:S.lv});
+
+  // Explanation
+  if(q.exp){
+    const eb=document.getElementById('explainBox');
+    eb.innerHTML=`<strong>وضاحت:</strong> ${q.exp}`;
+    eb.style.display='block';
+  }
+
+  // Update HUD
+  document.getElementById('hudLvl').textContent=LVL_NAMES[S.lv];
+  document.getElementById('hudC').textContent=u2(S.correct);
+  document.getElementById('hudW').textContent=u2(S.wrong);
+  renderStreak();
+
+  const nw=document.getElementById('nextWrap');
+  if(S.qN>=TOTAL_Q){
+    nw.innerHTML='<button class="btn btn-gold" onclick="showResult()">نتیجہ دیکھیں ←</button>';
+  } else {
+    nw.innerHTML='<button class="btn btn-gold" onclick="renderQ()">اگلا سوال ←</button>';
+  }
+  nw.style.display='block';
+}
+
+function calcFinalLv(){
+  if(!S.history.length)return 0;
+  const rec=S.history.slice(-12);
+  let maxLv=0;
+  rec.forEach(h=>{if(h.c&&h.lv>maxLv)maxLv=h.lv;});
+  const pct=S.correct/S.qN;
+  if(pct<0.3)return Math.max(0,maxLv-2);
+  if(pct<0.5)return Math.max(0,maxLv-1);
+  return Math.min(maxLv,MAX_LVL);
+}
+
+function showResult(){
+  const fl=calcFinalLv();
+  const pct=Math.round(S.correct/S.qN*100);
+
+  document.getElementById('rsC').textContent=u2(S.correct);
+  document.getElementById('rsW').textContent=u2(S.wrong);
+  document.getElementById('rsPct').textContent=u2(pct)+'٪';
+  document.getElementById('resName').textContent=S.name;
+
+  // Level meter
+  const meter=document.getElementById('lvlMeter');
+  const lbls=document.getElementById('lvlLabels');
+  meter.innerHTML='';lbls.innerHTML='';
+  for(let i=0;i<=MAX_LVL;i++){
+    const p=document.createElement('div');
+    p.className='lpip'+(i<=fl?' on':(i===fl+1?' half':''));
+    meter.appendChild(p);
+    const l=document.createElement('div');
+    l.className='lpip-lbl';l.textContent=LVL_NAMES[i][0];
+    lbls.appendChild(l);
+  }
+
+  // Category breakdown
+  const bg=document.getElementById('breakdownGrid');
+  bg.innerHTML='';
+  const catLabels={vocab:'الفاظ',verb:'افعال',grammar:'قواعد',sentence:'جملے',rhetoric:'بلاغت',uloom:'علوم'};
+  Object.keys(catLabels).forEach(k=>{
+    const s=S.catStats[k];
+    const p=s.t?Math.round(s.c/s.t*100):0;
+    const d=document.createElement('div');
+    d.className='bcat';
+    d.innerHTML=`<strong>${u2(p)}٪</strong>${catLabels[k]}`;
+    bg.appendChild(d);
+  });
+
+  const d=getResData(fl,pct,S.name);
+  document.getElementById('resIcon').textContent=d.icon;
+  document.getElementById('resLvlTitle').textContent=d.title;
+  document.getElementById('resUrdu').textContent=d.urdu;
+  document.getElementById('resNote').textContent=d.note;
+  document.getElementById('resTip').innerHTML=d.tip;
+
+  show('sr');
+}
+
+function getResData(lv,pct,nm){
+  const fn=nm.split(' ')[0];
+  const R=[
+    {icon:'🌱',title:'سطح: مبتدی',
+     urdu:`${fn}، آپ نے قرآنی عربی کا سفر ابھی شروع کیا ہے۔ ہمت نہ ہاریں — ہر عالم ایک دن مبتدی تھا! اگلی بار بہتر کریں گے ان شاءاللہ۔`,
+     note:'بنیادی الفاظ پر توجہ دیں — روزانہ پانچ نئے قرآنی الفاظ یاد کریں۔',
+     tip:'<strong>🎯 تجویز:</strong> Bayyinah TV — "The Dream" کورس (مفت بنیادی حصہ) اور YouTube پر "Quran Arabic for Beginners" دیکھیں۔'},
+    {icon:'📖',title:'سطح: بنیادی',
+     urdu:`${fn}، ماشاءاللہ! آپ کو بنیادی قرآنی الفاظ کی اچھی سمجھ ہے۔ محنت جاری رکھیں — اگلی سطح آپ کا انتظار کر رہی ہے!`,
+     note:'اب افعال اور جملوں کی ساخت پر توجہ دیں — نحو کی ابتدائی کتاب فائدہ دے گی۔',
+     tip:'<strong>🎯 تجویز:</strong> "مصباح اللغات" اور "Understand Quran" (understandquran.com) کورس شروع کریں۔'},
+    {icon:'⭐',title:'سطح: متوسط',
+     urdu:`${fn} صاحب، بہت خوب! آپ کی سطح متوسط ہے — اچھی پیش رفت! افعال اور قواعد پر مزید توجہ دیں۔`,
+     note:'آپ قرآنی آیات کا خاصا مطلب سمجھ سکتے ہیں — تفسیر کا مطالعہ شروع کریں۔',
+     tip:'<strong>🎯 تجویز:</strong> تفسیر ابن کثیر اردو، "Quran Grammar" (quranic.com) اور Nouman Ali Khan کے لیکچرز دیکھیں۔'},
+    {icon:'🌟',title:'سطح: جامع',
+     urdu:`واہ ${fn}! آپ کی سطح جامع ہے — ماشاءاللہ! آپ قرآنی الفاظ، افعال اور بنیادی قواعد پر عبور رکھتے ہیں!`,
+     note:'بلاغت اور علومِ قرآن کی طرف توجہ دیں — گہرائی آنے والی ہے۔',
+     tip:'<strong>🎯 تجویز:</strong> "Al-Mufradat" از امام راغب اصفہانی اور "Quranic Arabic Corpus" (corpus.quran.com) استعمال کریں۔'},
+    {icon:'🏆',title:'سطح: پیشرفتہ',
+     urdu:`سبحان اللہ ${fn}! آپ کی سطح پیشرفتہ ہے — مبارک ہو! آپ علومِ قرآن اور بلاغت کی بنیادی اصطلاحات جانتے ہیں!`,
+     note:'آپ تفسیر اور اصولِ فقہ کے ابتدائی متون پڑھ سکتے ہیں۔',
+     tip:'<strong>🎯 تجویز:</strong> "Al-Itqan fi Ulum al-Quran" از امام سیوطی اور "Tadabbur-e-Quran" از مولانا امین احسن اصلاحی مطالعہ کریں۔'},
+    {icon:'👑',title:'سطح: ماہرانہ',
+     urdu:`الحمدللہ ${fn}! آپ قرآنی عربی میں ماہرانہ سطح پر ہیں — اللہ آپ کو مزید علم عطا فرمائے! آمین ثم آمین۔`,
+     note:'یہ ایک بڑی نعمت ہے — اسے دوسروں تک پہنچانا بھی ذمہ داری ہے۔',
+     tip:'<strong>🎯 تجویز:</strong> "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ" (صحیح بخاری) — اپنا علم دوسروں کو سکھائیں!'},
+  ];
+  return R[Math.min(lv,MAX_LVL)];
+}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function restartTest(){resetS();show('sq');renderQ();}
+function goHome(){resetS();document.getElementById('nameInp').value='';show('sn');}
+</script>
+</body>
+</html>
